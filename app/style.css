@@ -44,3 +44,70 @@ footer{color:#999}
 .product-tabs button[aria-selected="true"]{background:#f5f5f5;color:#090909;border-color:#fff}
 .product-tabs button:hover:not([aria-selected="true"]){background:#292929;color:#fff}
 .product-tabs button:disabled{cursor:wait;opacity:.7}
+/* Navegação por páginas reais (sem rolar para âncoras) e identidade PXzx. */
+html{scroll-behavior:auto}
+.sidebar{position:sticky;top:0;height:100vh;gap:28px;padding-top:26px}
+.brand{min-height:82px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #242424;padding-bottom:18px}
+.brand .px-logo{width:178px;height:auto;max-height:66px;object-fit:contain}
+.logo .px-logo{width:min(100%,290px);height:auto;max-height:115px}
+.login .logo,.intro .logo{min-height:90px;justify-content:center}
+.avatar{min-width:84px;min-height:62px;border-radius:12px}
+.avatar .px-logo{width:76px;height:auto;max-height:45px}
+.sidebar-group{display:grid;gap:12px}
+.sidebar-caption{margin:0 12px;font-size:10px;font-weight:700;letter-spacing:2px;color:#888}
+.sidebar nav{display:grid;gap:6px}
+.sidebar .nav-item{width:100%;display:flex;align-items:center;gap:14px;padding:14px 12px;border-radius:10px;transition:background .15s ease, color .15s ease;color:#bdbdbd;font-size:14px;font-weight:600}
+.sidebar .nav-item:hover{background:#242424;color:#fff}
+.sidebar .nav-item.selected{background:#f2f2f2;color:#0c0c0c}
+.nav-symbol{font-size:19px;min-width:24px;text-align:center}
+.sidebar .logout{width:100%;font-size:13px}
+.top{gap:16px;min-height:85px}
+.top h1{font-size:clamp(26px,3vw,36px)}
+.top p{margin:8px 0}
+.top .eyebrow{font-size:11px!important;letter-spacing:1.6px}
+.section{margin:26px 0}
+.section>p{color:#adadad;font-size:14px;line-height:1.65}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
+.section-heading h2{margin:0}
+.section-heading p{margin:8px 0 0;color:#aaa;font-size:13px}
+.section-action{margin:0;white-space:nowrap}
+.quick-actions{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.quick-actions h2{margin-bottom:6px}
+.quick-actions p{margin:0;color:#aaa;font-size:14px}
+.quick-buttons{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.quick-buttons .btn{margin-top:0}
+.filters{display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,240px);gap:14px;margin:22px 0}
+.filters label{display:block;color:#bbb;font-size:12px;margin-bottom:9px}
+.table-count{font-size:12px!important;color:#999!important}
+.password-form{margin:20px 0;max-width:570px;padding:20px}
+.password-form h3{margin-top:0}
+.password-form label{display:block;font-size:13px;margin-bottom:8px}
+.password-form .quick-buttons{margin-top:12px}
+.key button:hover{color:#aaa}
+.result{padding:20px;background:#0d0d0d;border:1px solid #333;border-radius:12px}
+.result textarea{height:120px;resize:vertical}
+@media(max-width:900px){
+  .shell{flex-direction:column}
+  .sidebar{position:static;height:auto;width:100%;display:flex;gap:12px;padding:12px 16px 14px;flex-direction:row;align-items:center;flex-wrap:wrap;border-right:0;border-bottom:1px solid #303030}
+  .brand{min-height:0;border:0;padding:0;flex:0 0 auto}
+  .brand .px-logo{width:118px;max-height:46px}
+  .sidebar-group{flex:1 1 100%;order:3;min-width:0;gap:0}
+  .sidebar-caption{display:none}
+  .sidebar nav{display:flex;flex-direction:row;overflow-x:auto;padding-bottom:1px;gap:6px}
+  .sidebar .nav-item{width:auto;flex-shrink:0;padding:10px 12px;white-space:nowrap;font-size:12px;gap:7px}
+  .nav-symbol{font-size:16px;min-width:18px}
+  .sidebar .logout{width:auto;margin:0 0 0 auto;padding:9px 12px;flex:0 0 auto}
+  .content{width:100%;padding:22px 17px}
+  .avatar{min-width:68px;min-height:52px}
+  .avatar .px-logo{width:58px}
+}
+@media(max-width:600px){
+  .product-tabs{max-width:none;width:100%}
+  .section{padding:17px}
+  .section-heading,.quick-actions{align-items:stretch;flex-direction:column}
+  .section-action{align-self:flex-start}
+  .filters{grid-template-columns:1fr}
+  .top .avatar{display:none}
+  .quick-buttons .btn,.quick-buttons .ghost{flex:1}
+  .stats{gap:10px}
+}

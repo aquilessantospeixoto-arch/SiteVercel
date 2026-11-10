@@ -59,3 +59,27 @@ As funcionalidades de autenticação, licenças e API não foram alteradas.
 
 Para atualizar um site já hospedado na Vercel, envie **estes arquivos atualizados** ao repositório/deploy do projeto.
 Apenas clicar em Redeploy sem atualizar os arquivos não aplicará o novo tema.
+
+
+## Atualização do painel — abas e logo PXzx
+
+- A navegação lateral agora alterna **telas independentes** para Visão geral, Gerar licenças, Gerenciar keys e Usuários e bans. Não é mais um menu que apenas desce a página.
+- A aba ativa é preservada no endereço (`/dashboard#overview`, `#create`, `#licenses`, `#users`); recarregar, voltar e avançar no navegador continuam funcionando.
+- O menu também é exibido em celulares e telas menores.
+- A imagem fornecida pelo usuário substitui o logo antigo na barra lateral, no login, na página inicial e no cabeçalho. A versão otimizada está em `public/logo-px.png` e o recorte de alta resolução em `public/logo-pxzx-original.png`.
+- Visão geral com números e últimas keys; área de keys com pesquisa e filtro de status; geração, ativação, revogação, reset HWID, exclusão e banimento continuam usando os **mesmos endpoints** de antes.
+- **Não foram alterados** banco de dados, configuração da Vercel, formato das keys nem a autenticação das APIs.
+
+### Atualizar o projeto que já está na Vercel
+
+1. Descompacte este ZIP. **Copie o conteúdo da pasta `SiteVercel-main`** para a pasta local do seu repositório do GitHub, substituindo arquivos antigos sem apagar `.git` ou suas configurações locais.
+2. No terminal dessa pasta rode:
+   ```bash
+   git add .
+   git commit -m "Abas do painel e logo PXzx"
+   git push
+   ```
+3. Com Vercel conectado à branch do GitHub, o novo commit dispara a atualização do site. Acesse o endereço existente e abra `/dashboard`.
+4. Se necessário, confira na Vercel se `DATABASE_URL`, `ADMIN_PASSWORD` e `SESSION_SECRET` já continuam configuradas; não precisa mudar seus valores.
+
+Não envie arquivos `.env.local` com senhas para o GitHub. Os dados reais das keys permanecem na base Neon existente.
