@@ -1,4 +1,4 @@
-# PeixotoXzx Auth — Vercel + Neon
+# FW Auth — Vercel + Neon
 
 Sistema independente de licenças: painel admin, geração de keys, duração contada a partir do primeiro resgate, lifetime, HWID, revogação, exclusão e endpoints de ativação/validação.
 
@@ -39,10 +39,10 @@ Resposta: `{ "valid": true, "expires_at": "..." }` ou `{ "valid": false }`.
 
 ## Recursos adicionais (v2)
 
-- Keys automáticas: `PXZX-Spoofer-Semanal-<24 caracteres hex>`; nomes disponíveis: Diaria, Semanal, Quinzenal, Mensal, Trimestral, Semestral, Anual e Lifetime.
+- Keys automáticas: `FW-Spoofer-Semanal-<24 caracteres hex> (exemplo)`; nomes disponíveis: Diaria, Semanal, Quinzenal, Mensal, Trimestral, Semestral, Anual e Lifetime.
 - Painel **Usuários e banimentos**: conta, total de licenças, última ativação, motivo do ban e desbanimento.
 - Tabela de licenças: nome de usuário, IP capturado na primeira ativação e data/hora da ativação.
-- Para associar usuário à primeira ativação, o cliente deve enviar `username` junto de `key` e `hwid` no POST `/api/redeem`. Exemplo: `{"key":"PXZX-Spoofer-Semanal-...", "hwid":"identificador-do-dispositivo", "username":"cliente123"}`. Se o cliente antigo omitir `username`, a ativação ainda funciona mas exibirá "Não informado" até a integração cliente ser atualizada.
+- Para associar usuário à primeira ativação, o cliente deve enviar `username` junto de `key` e `hwid` no POST `/api/redeem`. Exemplo: `{"key":"FW-Spoofer-Semanal-...", "hwid":"identificador-do-dispositivo", "username":"cliente123"}`. Se o cliente antigo omitir `username`, a ativação ainda funciona mas exibirá "Não informado" até a integração cliente ser atualizada.
 - O endpoint `/api/validate` invalida uma licença quando sua conta vinculada estiver banida.
 - O banco é atualizado automaticamente no primeiro acesso a uma rota que use `setup()`. Requer DATABASE_URL do Neon. Configure também SESSION_SECRET e ADMIN_PASSWORD na Vercel; faça redeploy após adicioná-las.
 
@@ -53,7 +53,7 @@ O endereço IP é dado pessoal. Antes de coletá-lo, informe aos clientes finali
 
 ## Identidade visual preto e branco
 
-Esta versão usa a imagem fornecida pelo usuário em `public/logo-px.png`, exibida no login, página inicial e painel.
+Esta versão usa a imagem fornecida pelo usuário em `public/logo-fw.png`, exibida no login, página inicial e painel.
 O tema geral foi convertido para preto, branco e tons de cinza em `app/style.css`.
 As funcionalidades de autenticação, licenças e API não foram alteradas.
 
@@ -61,12 +61,12 @@ Para atualizar um site já hospedado na Vercel, envie **estes arquivos atualizad
 Apenas clicar em Redeploy sem atualizar os arquivos não aplicará o novo tema.
 
 
-## Atualização do painel — abas e logo PXzx
+## Atualização do painel — abas e logo FW
 
 - A navegação lateral agora alterna **telas independentes** para Visão geral, Gerar licenças, Gerenciar keys e Usuários e bans. Não é mais um menu que apenas desce a página.
 - A aba ativa é preservada no endereço (`/dashboard#overview`, `#create`, `#licenses`, `#users`); recarregar, voltar e avançar no navegador continuam funcionando.
 - O menu também é exibido em celulares e telas menores.
-- A imagem fornecida pelo usuário substitui o logo antigo na barra lateral, no login, na página inicial e no cabeçalho. A versão otimizada está em `public/logo-px.png` e o recorte de alta resolução em `public/logo-pxzx-original.png`.
+- A imagem fornecida pelo usuário substitui o logo antigo na barra lateral, no login, na página inicial e no cabeçalho. A versão otimizada está em `public/logo-fw.png` e o recorte de alta resolução em `public/logo-fw.png`.
 - Visão geral com números e últimas keys; área de keys com pesquisa e filtro de status; geração, ativação, revogação, reset HWID, exclusão e banimento continuam usando os **mesmos endpoints** de antes.
 - **Não foram alterados** banco de dados, configuração da Vercel, formato das keys nem a autenticação das APIs.
 
@@ -76,10 +76,17 @@ Apenas clicar em Redeploy sem atualizar os arquivos não aplicará o novo tema.
 2. No terminal dessa pasta rode:
    ```bash
    git add .
-   git commit -m "Abas do painel e logo PXzx"
+   git commit -m "Abas do painel e logo FW"
    git push
    ```
 3. Com Vercel conectado à branch do GitHub, o novo commit dispara a atualização do site. Acesse o endereço existente e abra `/dashboard`.
 4. Se necessário, confira na Vercel se `DATABASE_URL`, `ADMIN_PASSWORD` e `SESSION_SECRET` já continuam configuradas; não precisa mudar seus valores.
 
 Não envie arquivos `.env.local` com senhas para o GitHub. Os dados reais das keys permanecem na base Neon existente.
+
+
+## Identidade FW (novembro de 2026)
+- A interface usa `public/logo-fw.png` e o nome FW Auth.
+- Novas keys têm formato `FW-Menu-Semanal-<24 hex>` ou `FW-Spoofer-Semanal-<24 hex>`, incluindo o prazo selecionado no texto.
+- Duração diária, semanal, mensal, anual e Lifetime continua armazenada no banco e aplicada após o resgate.
+- As keys antigas permanecem válidas, sem migração de banco.

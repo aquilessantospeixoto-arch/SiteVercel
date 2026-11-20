@@ -183,7 +183,7 @@ export default function Dashboard() {
   if (!logged) return (
     <main className="center">
       <form className="panel login" onSubmit={login}>
-        <div className="logo"><img src="/logo-px.png" alt="PXzx" className="px-logo" /></div>
+        <div className="logo"><img src="/logo-fw.png" alt="FW" className="px-logo" /></div>
         <h1>Painel administrativo</h1>
         <p>Entre com a senha configurada na Vercel.</p>
         <label htmlFor="admin-password">Senha de administrador</label>
@@ -198,7 +198,7 @@ export default function Dashboard() {
   return (
     <div className="shell">
       <aside className="sidebar">
-        <div className="brand"><img src="/logo-px.png" alt="PXzx Auth" className="px-logo" /></div>
+        <div className="brand"><img src="/logo-fw.png" alt="FW Auth" className="px-logo" /></div>
         <div className="sidebar-group">
           <p className="sidebar-caption">PAINEL</p>
           <nav aria-label="Navegação do painel">
@@ -219,12 +219,12 @@ export default function Dashboard() {
       <main className="content">
         <header className="top">
           <div>
-            <p className="eyebrow">PXZX AUTH / {PAGE_TITLES[section].toUpperCase()}</p>
+            <p className="eyebrow">FW AUTH / {PAGE_TITLES[section].toUpperCase()}</p>
             <h1>{PAGE_TITLES[section]}</h1>
             <p>{section === 'users' ? 'Gerencie contas, acessos e banimentos.' :
               'Gerencie licenças do ' + productLabel + ' em seu painel.'}</p>
           </div>
-          <div className="avatar"><img src="/logo-px.png" alt="PXzx" className="px-logo" /></div>
+          <div className="avatar"><img src="/logo-fw.png" alt="FW" className="px-logo" /></div>
         </header>
         {error && <p className="error" role="alert">{error}</p>}
 
@@ -289,7 +289,7 @@ export default function Dashboard() {
           {section === 'create' && (
             <section className="panel section">
               <h2>✦ Gerar keys do {productLabel}</h2>
-              <p>Formato automático: {PRODUCTS[product].prefix}-Semanal-ALEATORIO (ou Mensal, Anual, Lifetime etc.)</p>
+              <p>Formato automático: {PRODUCTS[product].prefix}-{days === 'lifetime' ? 'Lifetime' : ({'1':'Diaria','7':'Semanal','15':'Quinzenal','30':'Mensal','90':'Trimestral','180':'Semestral','365':'Anual'}[days] || 'Personalizada')}-ALEATORIO. A validade continua definida pela duração escolhida.</p>
               <form onSubmit={create} className="fields">
                 <div><label htmlFor="license-days">Duração após resgate</label>
                   <select id="license-days" value={days} onChange={e => setDays(e.target.value)}>
@@ -405,7 +405,7 @@ export default function Dashboard() {
             </section>
           )}
         </div>
-        <footer>PeixotoXzx Auth • API disponível em /api/redeem e /api/validate</footer>
+        <footer>FW Auth • API disponível em /api/redeem e /api/validate</footer>
       </main>
     </div>
   );
