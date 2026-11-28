@@ -111,3 +111,27 @@ html{scroll-behavior:auto}
   .quick-buttons .btn,.quick-buttons .ghost{flex:1}
   .stats{gap:10px}
 }
+
+/* FW Auth — navegação expandida, tipografia e layout inspirados no Nexora */
+body{font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:500;background:#090909}
+.sidebar{width:275px;gap:18px;padding:20px 14px;overflow-y:auto;background:#101010}
+.sidebar-group{min-height:0;flex:1;display:flex;flex-direction:column}
+.sidebar nav{overflow-y:auto;gap:4px}
+.sidebar .nav-item{font-size:16px;font-weight:750;padding:11px 13px;gap:12px}
+.sidebar .nav-item.selected{background:#ededed;color:#111}
+.sidebar-caption{font-size:12px;font-weight:800;letter-spacing:1.4px}
+.sidebar .logout{font-size:15px;font-weight:750}
+.content{margin:0 auto;padding:32px;align-self:flex-start;width:100%}
+.top h1{font-size:clamp(30px,3vw,42px);font-weight:900;letter-spacing:-1.3px}
+.top p,.section>p,.section-heading p,.quick-actions p{font-size:15px;font-weight:600;line-height:1.65}
+.section h2{font-size:24px;font-weight:850;letter-spacing:-.5px}
+.panel{background:#141414;border:1px solid #303030;border-radius:13px;box-shadow:none}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.stat span{font-size:15px;font-weight:700}.stat strong{font-size:40px;font-weight:900;letter-spacing:-1px}
+.fields label,.login label,.filters label,.password-form label{font-size:15px;font-weight:750}
+input,select,textarea{font-size:16px;font-weight:600;min-height:46px}
+.btn,.ghost,.product-tabs button{font-size:15px;font-weight:800}
+table{font-size:15px}th{font-weight:800;color:#ddd}td{font-weight:600}.pill{font-size:12px;font-weight:750}.actions button{font-size:12px;font-weight:750}
+.application-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.application-logo{width:150px;height:60px;object-fit:contain}.application-card h2{margin:18px 0 8px}
+@media(max-width:900px){.sidebar{width:100%;overflow:visible;gap:12px}.sidebar-group{flex:1 1 100%}.sidebar nav{overflow-x:auto}.sidebar .nav-item{font-size:14px}.content{padding:20px 15px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.application-grid{grid-template-columns:1fr}.stat strong{font-size:30px}.stat span{font-size:13px}.section h2{font-size:21px}}

@@ -4,17 +4,20 @@ import {useEffect, useMemo, useState} from 'react';
 import {PRODUCTS, productKeys} from '../../lib/products.mjs';
 
 const NAVIGATION = [
-  {id: 'overview', icon: '▣', label: 'Visão geral'},
-  {id: 'create', icon: '✦', label: 'Gerar licenças'},
-  {id: 'licenses', icon: '⚿', label: 'Gerenciar keys'},
-  {id: 'users', icon: '♙', label: 'Usuários e bans'},
+  {id: 'overview', icon: '▦', label: 'Dashboard'},
+  {id: 'applications', icon: '▣', label: 'Aplicações'},
+  {id: 'users', icon: '♙', label: 'Usuários'},
+  {id: 'staff', icon: '♧', label: 'Equipe'},
+  {id: 'roles', icon: '◇', label: 'Cargos e permissões'},
+  {id: 'create', icon: '✦', label: 'Gerar Keys'},
+  {id: 'licenses', icon: '⚿', label: 'Licenças'},
+  {id: 'sessions', icon: '◷', label: 'Sessões'},
+  {id: 'devices', icon: '▤', label: 'Dispositivos'},
+  {id: 'audit', icon: '≡', label: 'Logs de auditoria'},
+  {id: 'settings', icon: '⚙', label: 'Configurações'},
+  {id: 'docs', icon: '▧', label: 'Documentação'},
 ];
-const PAGE_TITLES = {
-  overview: 'Visão geral',
-  create: 'Gerar licenças',
-  licenses: 'Gerenciar keys',
-  users: 'Usuários e banimentos',
-};
+const PAGE_TITLES = Object.fromEntries(NAVIGATION.map(item => [item.id, item.label]));
 const dateLabel = (date) => date ? new Date(date).toLocaleString('pt-BR') : '—';
 
 export default function Dashboard() {
@@ -200,7 +203,7 @@ export default function Dashboard() {
       <aside className="sidebar">
         <div className="brand"><img src="/logo-fw.png" alt="FW Auth" className="px-logo" /></div>
         <div className="sidebar-group">
-          <p className="sidebar-caption">PAINEL</p>
+          <p className="sidebar-caption">WORKSPACE / FW AUTH</p>
           <nav aria-label="Navegação do painel">
             {NAVIGATION.map(item => (
               <a key={item.id} href={'#' + item.id}
@@ -222,13 +225,13 @@ export default function Dashboard() {
             <p className="eyebrow">FW AUTH / {PAGE_TITLES[section].toUpperCase()}</p>
             <h1>{PAGE_TITLES[section]}</h1>
             <p>{section === 'users' ? 'Gerencie contas, acessos e banimentos.' :
-              'Gerencie licenças do ' + productLabel + ' em seu painel.'}</p>
+              ['overview', 'create', 'licenses', 'devices'].includes(section) ? 'Gerencie licenças do ' + productLabel + ' em seu painel.' : 'Administração da plataforma FW Auth.'}</p>
           </div>
           <div className="avatar"><img src="/logo-fw.png" alt="FW" className="px-logo" /></div>
         </header>
         {error && <p className="error" role="alert">{error}</p>}
 
-        {section !== 'users' && (
+        {['overview', 'create', 'licenses', 'devices'].includes(section) && (
           <div className="product-tabs" role="tablist" aria-label="Produto"
             onKeyDown={e => {
               if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -252,6 +255,8 @@ export default function Dashboard() {
           {section === 'overview' && (
             <>
               <section className="stats" aria-label="Estatísticas das licenças">
+                <div className="panel stat"><span>Aplicações</span><strong>{Object.keys(PRODUCTS).length}</strong></div>
+                <div className="panel stat"><span>Usuários carregados</span><strong>{users.length}</strong></div>
                 <div className="panel stat"><span>Total de licenças</span><strong>{visibleKeys.length}</strong></div>
                 <div className="panel stat"><span>Ativadas</span><strong>{activated}</strong></div>
                 <div className="panel stat"><span>Disponíveis</span><strong>{available}</strong></div>
@@ -368,6 +373,33 @@ export default function Dashboard() {
               </div>
             </section>
           )}
+
+
+          {section === 'applications' && <section className="application-grid">
+            {Object.entries(PRODUCTS).map(([id, item]) => <article key={id} className="panel section application-card">
+              <img src="/logo-fw.png" alt="FW" className="application-logo" />
+              <h2>{item.label}</h2><p>Prefixo: <code>{item.prefix}</code></p>
+              <p>{productKeys(keys, id).length} licenças carregadas</p>
+              <button className="btn" disabled={busy} onClick={() => {selectProduct(id); navigate('licenses');}}>Gerenciar licenças</button>
+            </article>)}
+          </section>}
+          {section === 'devices' && <section className="panel section">
+            <h2>Dispositivos vinculados — {productLabel}</h2><p>Vínculos HWID registrados nas licenças carregadas.</p>
+            <div className="tablewrap"><table><thead><tr><th>Usuário</th><th>Licença</th><th>HWID</th><th>Ação</th></tr></thead><tbody>
+              {!visibleKeys.some(k => k.hwid_bound) && <tr><td colSpan={4}>Nenhum vínculo encontrado.</td></tr>}
+              {visibleKeys.filter(k => k.hwid_bound).map(k => <tr key={k.id}><td>{k.username || '—'}</td><td className="key">{k.license_key}</td><td>Vinculado</td><td className="actions"><button onClick={() => action(k.id, 'reset-hwid')}>Reset HWID</button></td></tr>)}
+            </tbody></table></div>
+          </section>}
+          {section === 'audit' && <section className="panel section"><h2>Ativações registradas</h2><p>Histórico parcial baseado nas licenças carregadas. Não é um log completo de auditoria.</p>
+            <div className="tablewrap"><table><thead><tr><th>Usuário</th><th>Produto</th><th>Ativação</th></tr></thead><tbody>
+              {!keys.some(k => k.redeemed_at) && <tr><td colSpan={3}>Nenhuma ativação encontrada.</td></tr>}
+              {keys.filter(k => k.redeemed_at).sort((a,b) => new Date(b.redeemed_at)-new Date(a.redeemed_at)).map(k => <tr key={k.id}><td>{k.username || '—'}</td><td>{PRODUCTS[k.product]?.label || '—'}</td><td>{dateLabel(k.redeemed_at)}</td></tr>)}
+            </tbody></table></div></section>}
+          {section === 'staff' && <section className="panel section"><h2>Equipe administrativa</h2><p>O sistema atual utiliza uma senha de administrador configurada na Vercel. Cadastro de equipe individual ainda não integrado.</p></section>}
+          {section === 'roles' && <section className="panel section"><h2>Cargos e permissões</h2><p>O painel atual tem um nível administrativo único. Permissões por cargo ainda não integradas.</p></section>}
+          {section === 'sessions' && <section className="panel section"><h2>Sessões</h2><p>A sessão administrativa atual está autenticada. A listagem de sessões dos clientes ainda não está integrada.</p><button className="ghost" onClick={logout}>Encerrar minha sessão</button></section>}
+          {section === 'settings' && <section className="panel section"><h2>Configurações da plataforma</h2><p>Identidade: FW Auth</p><p>Tema: preto e branco</p><p>Produtos: Menu e Spoofer</p><p>As configurações de servidor permanecem na Vercel. Nenhum segredo é exibido neste painel.</p><button className="ghost" onClick={load}>Atualizar dados</button></section>}
+          {section === 'docs' && <section className="panel section"><h2>Documentação FW Auth</h2><p>Rotas existentes do sistema de licenças:</p><div className="tablewrap"><table><thead><tr><th>Rota</th><th>Finalidade</th></tr></thead><tbody>{[['/api/redeem','Resgate de licença'],['/api/validate','Validação de licença'],['/api/account/register','Cadastro de conta'],['/api/account/login','Login de conta'],['/api/account/redeem','Resgate por conta'],['/api/account/validate','Validação por conta']].map(([route, description]) => <tr key={route}><td><code>{route}</code></td><td>{description}</td></tr>)}</tbody></table></div></section>}
 
           {section === 'users' && (
             <section className="panel section">
